@@ -1,51 +1,88 @@
-# Source-linked evidence entries. Each entry: what is claimed, what was checked,
-# and permalinks at the revisions in _data/revisions.yml.
+# Source-linked evidence entries, rendered by _includes/records.html in the
+# record layout shared with fzkml.org: claim, what was checked, assumptions,
+# revision. `org_record` links the matching record on fzkml.org.
 hosted:
   - id: groth16-candidate
+    repo: fzkml
     status: experimental
-    claim: A local Groth16 proof candidate
-    checked: "A randomized local setup over BN254 in which all tiny-scenario inputs are public. It is a research candidate and carries no production or security-level claim."
+    synthetic: true
+    title: A local Groth16 proof candidate
+    claim: "The repository implements a Groth16 proof over BN254 for the tiny public scenario. No production or security-level claim."
+    checked: "The proof module was read at the cited revision. Three such proofs were produced and verified in the recorded local round."
+    assumptions: "Local randomized setup run by the operator, who could forge proofs. No independent review of the construction."
     sources: [{ repo: fzkml, path: crates/fzkml-core/src/proof.rs }]
   - id: private-witness
+    repo: fzkml
     status: experimental
-    claim: A separate private-witness relation
-    checked: "A bounded candidate in which weight, features and labels are private witnesses bound by SHA-256 commitments. Its document lists what it does not claim, including private training and data authenticity."
+    synthetic: true
+    title: A separate private-witness relation
+    claim: "A bounded candidate keeps weight, features and labels as private witnesses bound by SHA-256 commitments. It does not claim private training or data authenticity."
+    checked: "The design document was read at the cited revision. Its conformance audit was not run for this site."
+    assumptions: "Independent uniform 256-bit blindings and the random-oracle model for hiding. Fresh local parameters per session; not a ceremony."
     sources: [{ repo: fzkml, path: docs/PRIVATE-TRANSITION.md }]
   - id: verifier
+    repo: fzkml
     status: available
-    claim: One verifier binary
-    checked: "Accepts a contribution envelope, a round receipt, or a chain of two receipts, each against supplied trust anchors or keys."
+    synthetic: true
+    org_record: FZKML-EV-002
+    title: One verifier binary
+    claim: "fzkml-verify accepts a contribution envelope, a round receipt, or a chain of two receipts, each against supplied trust anchors or keys."
+    checked: "Built at the cited revision and run once: exit 0 on the synthetic receipt, exit 3 on a changed receipt, exit 2 on a missing anchor file."
+    assumptions: "Trust anchors are supplied by the operator; their authority is established separately. Prover and verifier share one Rust core."
     sources: [{ repo: fzkml, path: crates/fzkml-core/src/bin/fzkml-verify.rs }]
   - id: auditor-guide
+    repo: fzkml
     status: available
-    claim: An auditor guide
-    checked: "States who provides the keys, which checks an outside reviewer can run, and four properties that verification does not establish."
+    synthetic: true
+    title: An auditor guide
+    claim: "The guide states who provides the keys, which checks an outside reviewer can run, and four properties that verification does not establish."
+    checked: "Steps 1 to 3 were followed once on a clean checkout. Step 4, the export bundle, was not run."
+    assumptions: "One reviewer on one machine. Receipt and anchors come from the operator. One auditor is not an audit."
     sources: [{ repo: fzkml, path: docs/AUDITOR-GUIDE-PILOT-A1.md }]
   - id: vectors
+    repo: fzkml
     status: available
-    claim: A frozen vector set
-    checked: "One accepted and seven rejected contribution cases. The manifest lists 13 file hashes; all 13 were matched independently in this audit."
+    synthetic: true
+    org_record: FZKML-EV-001
+    title: A frozen vector set
+    claim: "One accepted and seven rejected contribution cases, with a manifest listing 13 file hashes."
+    checked: "All 13 listed hashes were matched independently. Three vectors were run through the verifier with the expected outcomes."
+    assumptions: "SHA-256 collision resistance. The manifest does not hash itself. Keys come from a local research setup."
     sources: [{ repo: fzkml, path: specs/vectors/pilot-a1/manifest.json }]
 os:
   - id: kernel-entry
+    repo: os
     status: planned
-    claim: A freestanding kernel entry
-    checked: "The kernel links for x86_64-unknown-none. Its entry point parks the CPU in a spin loop and does nothing else yet."
+    title: A freestanding kernel entry
+    claim: "The kernel is an entry point for x86_64-unknown-none that parks the CPU in a spin loop. It does nothing else yet."
+    checked: "The source file was read at the cited revision. Nothing was built or booted for this site."
+    assumptions: "None beyond the source as read."
     sources: [{ repo: os, path: kernel/src/main.rs }]
   - id: qemu-harness
+    repo: os
     status: experimental
-    claim: An emulator harness for test stubs
-    checked: "Runs EFI and BIOS stubs under pinned QEMU, OVMF and SeaBIOS, with a pass, a failure and a timeout case. These are stub results, not kernel results and never hardware results."
+    title: An emulator harness for test stubs
+    claim: "A script runs EFI and BIOS stubs under pinned QEMU, OVMF and SeaBIOS, with a pass, a failure and a timeout case."
+    checked: "The script was read at the cited revision. It was not run for this site."
+    assumptions: "Test stubs stand in for the kernel. These are stub results: not kernel results, and never hardware results."
     sources: [{ repo: os, path: tools/ci/os-qemu.sh }]
   - id: verifier-probe
+    repo: os
     status: experimental
-    claim: A host-side verifier probe
-    checked: "Checks the shared pilot-a1 fixtures on a host in a no_std dependency configuration, including the wrong-parent and wrong-key cases. It does not run inside the kernel."
+    synthetic: true
+    title: A host-side verifier probe
+    claim: "A probe checks the shared pilot-a1 fixtures on a host in a no_std dependency configuration, including the wrong-parent and wrong-key cases."
+    checked: "The test source and the fixture pin were read at the cited revision. The probe was not run for this site."
+    assumptions: "Fixtures pinned at fzkml@780e723. It runs on a host, not inside the kernel. Upstream review is pending."
     sources: [{ repo: os, path: tools/porting/verifier-probe/tests/pilot_a1.rs }, { repo: os, path: fixtures/pilot-a1/PIN }]
   - id: test-matrix
+    repo: os
     status: planned
-    claim: A hardware and emulator test matrix
-    checked: "Generated from evidence records. Every kernel and hardware cell currently reads pending; no kernel record exists."
+    org_record: FZKML-EV-003
+    title: A hardware and emulator test matrix
+    claim: "None. Every kernel and hardware cell reads pending; no kernel record exists."
+    checked: "The generated matrix was read at the cited revision."
+    assumptions: "The generated file reflects the evidence records present at that revision."
     sources: [{ repo: os, path: docs/hardware/test-matrix.md }]
 first_hour:
   - id: read-guide

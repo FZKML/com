@@ -41,7 +41,7 @@ revision_note: ["fzkml@b61d7c3", "tested 2026-12-10", "Linux x86-64"]
 cd fzkml
 git checkout {{ site.data.revisions.fzkml.sha }}
 cargo build --release --locked -p fzkml-core --bin fzkml-verify</code></pre>
-    {% include evidence.html group="first_hour" %}
+    {% include reading-list.html group="first_hour" %}
   </div>
 </section>
 
@@ -53,8 +53,8 @@ cargo build --release --locked -p fzkml-core --bin fzkml-verify</code></pre>
     </div>
     <div class="cols-3">
       <div><h3>Questions and discussion</h3><p class="quiet">Public discussion happens in the repository.</p><p><a href="https://github.com/FZKML/fzkml/discussions">FZKML/fzkml discussions</a></p></div>
-      <div><h3>Security reports</h3><p class="quiet">Follow the security policy; please do not open a public issue for a vulnerability.</p><p>{% include src.html repo="fzkml" path="SECURITY.md" %}</p></div>
-      <div><h3>Contributing and governance</h3><p class="quiet">Contribution rules are in the repository; organizational background is at FZKML.org.</p><p>{% include src.html repo="fzkml" path="CONTRIBUTING.md" %} &middot; <a href="{{ site.org_url }}/">FZKML.org</a></p></div>
+      <div><h3>Security reports</h3><p class="quiet">Follow the security policy; please do not open a public issue for a vulnerability.</p><p>{% include src.html repo="fzkml" path="SECURITY.md" %} &middot; <a href="{{ site.org_url }}/participate/#security">Report privately via FZKML.org</a></p></div>
+      <div><h3>Contributing and governance</h3><p class="quiet">Contribution rules are in the repository; governance and ways to take part are at FZKML.org.</p><p>{% include src.html repo="fzkml" path="CONTRIBUTING.md" %} &middot; <a href="{{ site.org_url }}/governance/">Governance</a> &middot; <a href="{{ site.org_url }}/participate/">Participate</a></p></div>
     </div>
     <p class="small quiet">There is no service level, no hosted verifier and no commercial offering. Please do not send datasets.</p>
   </div>

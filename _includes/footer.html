@@ -1,24 +1,21 @@
 {%- assign rev = site.data.revisions -%}
 <footer class="site-footer">
-  <div class="wrap cols">
-    <div class="about">
-      <span class="brand">{% include mark.svg %}FZKML</span>
+  <div class="wrap site-footer__cols">
+    <div class="site-footer__about">
+      <div class="site-footer__brand">{% include mark.svg size=26 color="#8DE3CA" %}<span>FZKML</span></div>
       <p>Federated Zero-Knowledge Machine Learning. A research prototype: synthetic inputs, no external audit, no production claim.</p>
-      <p class="small">Claims on this site cite {{ rev.fzkml.short }}@{{ rev.fzkml.sha | slice: 0, 7 }} and {{ rev.os.short }}@{{ rev.os.sha | slice: 0, 7 }}, reviewed {{ rev.reviewed }}.</p>
+      <p class="site-footer__cite">Claims on this site cite {{ rev.fzkml.short }}@{{ rev.fzkml.sha | slice: 0, 7 }} and {{ rev.os.short }}@{{ rev.os.sha | slice: 0, 7 }}.</p>
     </div>
-    <nav aria-labelledby="f-site"><h2 id="f-site">Site</h2><ul>
-      {%- for item in site.data.nav.primary %}
-      <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
-      {%- endfor %}
-    </ul></nav>
-    {%- assign groups = "source,organization" | split: "," -%}
-    {%- for g in groups %}
-    <nav aria-labelledby="f-{{ g }}"><h2 id="f-{{ g }}">{{ g | capitalize }}</h2><ul>
-      {%- for item in site.data.nav[g] %}
-      <li>{% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{% include src.html repo=item.repo path=item.path label=item.title %}{% endif %}</li>
-      {%- endfor %}
-    </ul></nav>
+    {%- for col in site.data.nav.footer %}
+    <nav aria-label="{{ col.title }}">
+      <h2>{{ col.title }}</h2>
+      <ul>
+        {%- for l in col.links %}
+        <li>{% if l.repo %}{% include src.html repo=l.repo path=l.path label=l.title %}{% elsif l.external %}<a href="{{ l.url }}">{{ l.title }}</a>{% else %}<a href="{{ l.url | relative_url }}">{{ l.title }}</a>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </nav>
     {%- endfor %}
   </div>
-  <p class="wrap colophon">No trackers &middot; no third-party requests &middot; no live telemetry &middot; this site never asks for your data.</p>
+  <div class="wrap site-footer__base">No trackers &middot; no third-party requests &middot; no live telemetry &middot; this site never asks for your data.</div>
 </footer>

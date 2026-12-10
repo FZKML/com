@@ -13,7 +13,7 @@ description: "A Collaborative Privacy OS for the age of AI. Built for trust: exp
       <p class="lead"><strong>Built for trust.</strong> Explore how independent teams can check the result of a shared computation.</p>
       <div class="actions">
         <a class="btn btn--primary" href="#sample-receipt">Inspect a sample receipt</a>
-        <span class="chip">Research prototype</span>
+        <span class="chip chip--marked">Research prototype</span>
       </div>
       <div class="actions">
         <a class="btn btn--line" href="{{ '/how-it-works/' | relative_url }}">See how it works</a>
@@ -81,17 +81,17 @@ description: "A Collaborative Privacy OS for the age of AI. Built for trust: exp
     </div>
     <div class="cols-3">
       <div class="is-available">
-        <p class="small" style="color: var(--teal); letter-spacing: .1em">AVAILABLE &middot; {{ rev.fzkml.short }}@{{ rev.fzkml.sha | slice: 0, 7 }}</p>
+        <p>{% include status.html status="available" %} <span class="small quiet">{{ rev.fzkml.short }}@{{ rev.fzkml.sha | slice: 0, 7 }}</span></p>
         <h3>Synthetic hosted research</h3>
         <p class="quiet">Protocol specifications, a local Groth16 candidate, one verifier binary and a vector set of 13 hashed files. It runs on an ordinary Linux host with public synthetic fixtures.</p>
       </div>
       <div>
-        <p class="small" style="letter-spacing: .1em">EXPERIMENTAL &middot; {{ rev.os.short }}@{{ rev.os.sha | slice: 0, 7 }}</p>
+        <p>{% include status.html status="experimental" %} <span class="small quiet">{{ rev.os.short }}@{{ rev.os.sha | slice: 0, 7 }}</span></p>
         <h3>Emulator work</h3>
         <p class="quiet">A QEMU harness boots EFI and BIOS test stubs, including a failure and a timeout case. A host-side probe checks the shared fixtures. These are not kernel results and not hardware results.</p>
       </div>
       <div class="is-planned">
-        <p class="small quiet" style="letter-spacing: .1em">PLANNED &middot; roadmap</p>
+        <p>{% include status.html status="planned" %} <span class="small quiet">roadmap</span></p>
         <h3>The standalone OS</h3>
         <p class="quiet">The kernel is a freestanding entry that links and spins. Every kernel and hardware cell in the test matrix is recorded as pending. No bare-metal compatibility is claimed.</p>
       </div>
@@ -119,7 +119,7 @@ description: "A Collaborative Privacy OS for the age of AI. Built for trust: exp
 
 <section class="org-band ink">
   <div class="wrap">
-    <p>Organizational background, charter and governance are kept at FZKML.org.</p>
-    <a class="btn btn--line" href="{{ site.org_url }}/">Visit FZKML.org</a>
+    <p>Organizational background, governance and the evidence records behind these claims are kept at FZKML.org.</p>
+    <div class="actions"><a class="btn btn--line" href="{{ site.org_url }}/governance/">Governance</a><a class="btn btn--line" href="{{ site.org_url }}/evidence/">Evidence records</a></div>
   </div>
 </section>
