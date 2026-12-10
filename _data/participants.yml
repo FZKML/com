@@ -1,0 +1,7 @@
+# Roles and assumptions of the pilot-a1 profile (specs/profiles/pilot-a1.json).
+- { role: "Synthetic contributor (training client)", count: "3", assumption: "Fixture values only, weights 1, 2 and 1. At most one contribution per entity." }
+- { role: "Aggregation recipient", count: "3", assumption: "Release threshold 2 of 3. At most one colluding, at most one unavailable." }
+- { role: "Coordinator", count: "1", assumption: "Honest but curious." }
+- { role: "Issuer", count: "1", assumption: "Trusted. Signs contributor credentials." }
+- { role: "Round authority", count: "1", assumption: "Trusted, non-rollbackable, single writer. Not distributed consensus." }
+- { role: "Independent reviewer", count: "any", assumption: "Holds the receipt and the anchors the operator supplied. Never the envelopes, the shares or a contributor's inputs." }

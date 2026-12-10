@@ -1,0 +1,22 @@
+{%- assign r = site.data.receipt -%}
+<figure class="receipt" id="receipt" aria-label="Sample round receipt check, synthetic">
+  <div class="receipt__head"><span>ROUND RECEIPT CHECK</span><span>SAMPLE &middot; SYNTHETIC</span></div>
+  <p class="receipt__src">{{ r.provenance }}</p>
+  <pre class="receipt__cmd">$ {{ r.command_short }}</pre>
+  <dl class="kv">
+    <div><dt>accepted</dt><dd>{{ r.output.accepted }}<span class="ref" aria-label="see note 1">1</span></dd></div>
+    <div><dt>model</dt><dd>{{ r.output.model }}</dd></div>
+    <div><dt>weighted_sum</dt><dd>{{ r.output.weighted_sum }}</dd></div>
+    <div><dt>denominator</dt><dd>{{ r.output.denominator }}</dd></div>
+    <div><dt>profile</dt><dd>{{ r.output.profile }}</dd></div>
+    <div><dt>release_id</dt><dd class="plain" title="{{ r.output.release_id }}">{{ r.output.release_id | slice: 0, 8 }}&hellip;{{ r.output.release_id | slice: 56, 8 }}</dd></div>
+    <div><dt>run_id</dt><dd class="plain" title="{{ r.output.run_id }}">{{ r.output.run_id | slice: 0, 8 }}&hellip;{{ r.output.run_id | slice: 56, 8 }}</dd></div>
+    <div><dt>trust anchors</dt><dd class="plain">supplied by the operator<span class="ref" aria-label="see note 2">2</span></dd></div>
+  </dl>
+  <p class="receipt__total"><span>exit status</span><span>0 &middot; accepted</span></p>
+  <ol class="receipt__notes">
+    {%- for n in r.notes %}
+    <li>{{ n }}</li>
+    {%- endfor %}
+  </ol>
+</figure>

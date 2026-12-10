@@ -1,0 +1,69 @@
+---
+title: How it works
+headline: One synthetic round, from three contributors to an independent check.
+lead: "The example below is the pilot-a1 fixture. Every input is a public synthetic value, every role runs on one host, and no independence between operators is claimed."
+description: "How one synthetic FZKML round works: three contributors, a bounded update, a contribution proof, a round receipt and an independent check, with each participant's assumptions labelled."
+revision_note: ["fzkml@b61d7c3", "profile pilot-a1", "relation 215c455b…"]
+---
+<section class="band paper" id="participants" aria-labelledby="participants-h">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Participants</p>
+      <h2 id="participants-h">Who takes part, and what is assumed of each.</h2>
+      <p>The profile names its roles and the trust it places in them. These are assumptions of the research configuration, not properties the proof establishes.</p>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="participants-h">
+      <table>
+        <thead><tr><th scope="col" style="width: 26%">Role</th><th scope="col" style="width: 12%">Count</th><th scope="col">Assumption in pilot-a1</th></tr></thead>
+        <tbody>
+          {%- for p in site.data.participants %}
+          <tr><th scope="row">{{ p.role }}</th><td class="mono">{{ p.count }}</td><td>{{ p.assumption }}</td></tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="sources">{% include src.html repo="fzkml" path="specs/profiles/pilot-a1.json" %}</p>
+  </div>
+</section>
+
+<section class="band paper-2" id="round" aria-labelledby="round-h">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">The round</p>
+      <h2 id="round-h">Five steps, each with its own evidence.</h2>
+    </div>
+    <ol class="steps">
+      {%- for s in site.steps %}
+      <li id="step-{{ s.order }}">
+        <div class="steps__body">
+          <p class="eyebrow eyebrow--quiet">{{ s.who }}</p>
+          <h3>{{ s.title }}</h3>
+          {{ s.content | markdownify }}
+        </div>
+        <div class="steps__src">
+          {% include sources.html list=s.sources %}
+          {%- if s.source_note %}<p class="small">{{ s.source_note }}</p>{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="band ink" id="limits" aria-labelledby="limits-h">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Read with care</p>
+      <h2 id="limits-h">What the round does not show.</h2>
+    </div>
+    <div class="cols-3">
+      <div><h3>Not private training</h3><p class="quiet">Scenario inputs are public synthetic fixtures. No training-data privacy guarantee is established, and no differential-privacy guarantee is deployed.</p></div>
+      <div><h3>Not operator independence</h3><p class="quiet">In the local round all roles are co-located on one host under one user. Process separation is not independence between organizations.</p></div>
+      <div><h3>Not an audit</h3><p class="quiet">The prototype has not been externally audited. One reviewer following the guide is a walkthrough, and the guide says so.</p></div>
+    </div>
+    <div class="actions">
+      <a class="btn btn--primary" href="{{ '/verify/' | relative_url }}">Walk through the receipt</a>
+      <a class="btn btn--line" href="{{ '/architecture/' | relative_url }}">Read the architecture</a>
+    </div>
+  </div>
+</section>

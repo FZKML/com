@@ -1,0 +1,7 @@
+{%- comment -%} List of source permalinks. Param: list = [{repo, path, label?} | {url, label}] {%- endcomment -%}
+<p class="sources">
+{%- for s in include.list -%}
+{%- if s.url -%}<a href="{{ s.url | relative_url }}">{{ s.label }}</a>
+{%- else -%}{% include src.html repo=s.repo path=s.path label=s.label %}{%- endif -%}
+{%- endfor -%}
+</p>

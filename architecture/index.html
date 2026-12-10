@@ -1,0 +1,59 @@
+---
+title: Architecture
+headline: A hosted protocol that exists, and a standalone OS that is proposed.
+lead: "Two repositories with a one-way dependency. The protocol runs today on an ordinary Linux host. The operating system is a separate research effort at an early stage."
+description: "FZKML architecture: the hosted protocol in FZKML/fzkml and the proposed standalone OS in FZKML/fzkml-os, with source permalinks for each component."
+revision_note: ["fzkml@b61d7c3", "fzkml-os@de44e1d", "OS fixture pin: fzkml@780e723"]
+---
+<section class="band paper" id="layers" aria-labelledby="layers-h">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Two layers</p>
+      <h2 id="layers-h">What depends on what.</h2>
+      <p>FZKML OS consumes portable code and fixtures from the protocol repository at a pinned revision. The protocol has no dependency on the OS.</p>
+    </div>
+    <div class="layers">
+      <div class="layer layer--exists">
+        <p class="small">AVAILABLE &middot; HOSTED PROTOCOL</p>
+        <h3>FZKML/fzkml</h3>
+        <p>Protocol specifications, independent Python references, test vectors, the Rust proof candidate and the hosted federated runtime. Runs on Linux with a pinned toolchain.</p>
+        <p class="small">specs/ &middot; crates/fzkml-core &middot; scripts/ &middot; docs/</p>
+      </div>
+      <div class="layers__dep">
+        <span>pinned fixtures<br>and portable code</span>
+        <svg width="120" height="16" viewBox="0 0 120 16" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="flows one way, from the protocol to the OS"><path d="M0 8h116M108 2l8 6-8 6"/></svg>
+        <span class="quiet">one way only</span>
+      </div>
+      <div class="layer layer--proposed">
+        <p class="small">PROPOSED &middot; STANDALONE OS</p>
+        <h3>FZKML/fzkml-os</h3>
+        <p>Loaders, a microkernel, drivers, isolated services and bootable images, intended to run FZKML workloads without a host operating system. Today: a workspace skeleton, build checks and an emulator harness.</p>
+        <p class="small">kernel/ &middot; boot/ &middot; tools/qemu &middot; fixtures/pilot-a1</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper-2" id="hosted-protocol" aria-labelledby="hosted-h">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Hosted protocol</p>
+      <h2 id="hosted-h">Components you can read and run today.</h2>
+    </div>
+    {% include evidence.html group="hosted" %}
+  </div>
+</section>
+
+<section class="band paper" id="standalone-os" aria-labelledby="os-h">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Proposed standalone OS</p>
+      <h2 id="os-h">What the repository contains, stated plainly.</h2>
+    </div>
+    {% include evidence.html group="os" %}
+    <div class="actions">
+      <a class="btn btn--ink" href="{{ '/status/' | relative_url }}">See status by revision</a>
+      <a class="btn btn--ink" href="{{ '/verify/' | relative_url }}">Verify a receipt</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,50 @@
+---
+title: Use cases
+headline: Two illustrative collaborations, and the questions each would have to answer.
+lead: "These scenarios are thought experiments for discussion. They describe no customer, no pilot and no result. The prototype today runs on synthetic fixtures only."
+description: "Two explicitly illustrative FZKML collaboration scenarios, each with the assumptions it would rest on and the acceptance questions to ask first."
+revision_label: Basis
+revision_note: ["Illustrative only", "grounded in fzkml@b61d7c3", "profile pilot-a1"]
+---
+<section class="band paper" id="scenarios">
+  <div class="wrap" style="gap: 64px">
+    {%- for s in site.scenarios %}
+    <article class="scenario" id="scenario-{{ s.letter | downcase }}">
+      <div class="scenario__tag">
+        {% include status.html status="planned" label="Illustrative scenario" %}
+        <span class="small quiet">Scenario {{ s.letter }} &middot; not a deployment &middot; no named organization &middot; no real data</span>
+      </div>
+      <h2>{{ s.title }}</h2>
+      {{ s.content | markdownify }}
+      <div class="scenario__lists">
+        <div>
+          <h3 class="eyebrow">Assumptions this would rest on</h3>
+          <ul>{% for a in s.assumptions %}<li>{{ a }}</li>{% endfor %}</ul>
+        </div>
+        <div>
+          <h3 class="eyebrow">Acceptance questions to ask first</h3>
+          <ul>{% for q in s.questions %}<li>{{ q }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="band ink" id="scope" aria-labelledby="scope-h">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Scope</p>
+      <h2 id="scope-h">What neither scenario should be read as.</h2>
+    </div>
+    <div class="cols-3">
+      <div><h3>No real datasets</h3><p class="quiet">FZKML does not request, collect or host datasets through this site. Nothing here invites you to send data.</p></div>
+      <div><h3>No private-training claim</h3><p class="quiet">The scenarios describe checking a computation's record. They do not claim that training data stays private in a deployment.</p></div>
+      <div><h3>No multi-institution run yet</h3><p class="quiet">The profile states an operator rule for one, but the recorded rounds are local and synthetic.</p></div>
+    </div>
+    <div class="actions">
+      <a class="btn btn--primary" href="{{ '/how-it-works/' | relative_url }}">See how a round works</a>
+      <a class="btn btn--line" href="{{ site.org_url }}/">Organization and governance at FZKML.org</a>
+    </div>
+  </div>
+</section>

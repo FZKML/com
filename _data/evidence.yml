@@ -1,0 +1,73 @@
+# Source-linked evidence entries. Each entry: what is claimed, what was checked,
+# and permalinks at the revisions in _data/revisions.yml.
+hosted:
+  - id: groth16-candidate
+    status: experimental
+    claim: A local Groth16 proof candidate
+    checked: "A randomized local setup over BN254 in which all tiny-scenario inputs are public. It is a research candidate and carries no production or security-level claim."
+    sources: [{ repo: fzkml, path: crates/fzkml-core/src/proof.rs }]
+  - id: private-witness
+    status: experimental
+    claim: A separate private-witness relation
+    checked: "A bounded candidate in which weight, features and labels are private witnesses bound by SHA-256 commitments. Its document lists what it does not claim, including private training and data authenticity."
+    sources: [{ repo: fzkml, path: docs/PRIVATE-TRANSITION.md }]
+  - id: verifier
+    status: available
+    claim: One verifier binary
+    checked: "Accepts a contribution envelope, a round receipt, or a chain of two receipts, each against supplied trust anchors or keys."
+    sources: [{ repo: fzkml, path: crates/fzkml-core/src/bin/fzkml-verify.rs }]
+  - id: auditor-guide
+    status: available
+    claim: An auditor guide
+    checked: "States who provides the keys, which checks an outside reviewer can run, and four properties that verification does not establish."
+    sources: [{ repo: fzkml, path: docs/AUDITOR-GUIDE-PILOT-A1.md }]
+  - id: vectors
+    status: available
+    claim: A frozen vector set
+    checked: "One accepted and seven rejected contribution cases. The manifest lists 13 file hashes; all 13 were matched independently in this audit."
+    sources: [{ repo: fzkml, path: specs/vectors/pilot-a1/manifest.json }]
+os:
+  - id: kernel-entry
+    status: planned
+    claim: A freestanding kernel entry
+    checked: "The kernel links for x86_64-unknown-none. Its entry point parks the CPU in a spin loop and does nothing else yet."
+    sources: [{ repo: os, path: kernel/src/main.rs }]
+  - id: qemu-harness
+    status: experimental
+    claim: An emulator harness for test stubs
+    checked: "Runs EFI and BIOS stubs under pinned QEMU, OVMF and SeaBIOS, with a pass, a failure and a timeout case. These are stub results, not kernel results and never hardware results."
+    sources: [{ repo: os, path: tools/ci/os-qemu.sh }]
+  - id: verifier-probe
+    status: experimental
+    claim: A host-side verifier probe
+    checked: "Checks the shared pilot-a1 fixtures on a host in a no_std dependency configuration, including the wrong-parent and wrong-key cases. It does not run inside the kernel."
+    sources: [{ repo: os, path: tools/porting/verifier-probe/tests/pilot_a1.rs }, { repo: os, path: fixtures/pilot-a1/PIN }]
+  - id: test-matrix
+    status: planned
+    claim: A hardware and emulator test matrix
+    checked: "Generated from evidence records. Every kernel and hardware cell currently reads pending; no kernel record exists."
+    sources: [{ repo: os, path: docs/hardware/test-matrix.md }]
+first_hour:
+  - id: read-guide
+    status: guide
+    label: Guide
+    claim: Read the auditor guide
+    checked: "It is written for one person on a clean machine and takes the receipt from build to verdict in four steps."
+    sources: [{ repo: fzkml, path: docs/AUDITOR-GUIDE-PILOT-A1.md }]
+  - id: walk-through
+    status: guide
+    label: This site
+    claim: Follow the receipt walk-through
+    checked: "The Verify page explains each filename and each line of output before you run anything."
+    sources: [{ url: /verify/, label: "fzkml.com/verify/" }]
+  - id: limitations
+    status: guide
+    label: Guide
+    claim: Read the limitations
+    checked: "Release limitations and the public evidence boundaries say what may and may not be claimed."
+    sources: [{ repo: fzkml, path: docs/RELEASE-LIMITATIONS.md }, { repo: fzkml, path: docs/PUBLIC-EVIDENCE-BOUNDARIES.md }]
+  - id: os-separately
+    status: experimental
+    claim: Look at the OS work separately
+    checked: "The standalone OS has its own repository, toolchain and README. It is not needed to verify a receipt."
+    sources: [{ repo: os, path: README.md, label: "fzkml-os README.md" }]

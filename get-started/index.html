@@ -1,0 +1,61 @@
+---
+title: Get started
+headline: Read first, then build from source.
+lead: "There is nothing to download from this site and nothing to sign up for. Getting started means cloning a public repository at a known revision and following its guide."
+description: "Get started with the FZKML research prototype: upstream prerequisites, the guide to follow, and where to ask questions or report security issues."
+revision_label: Tested at revision
+revision_note: ["fzkml@b61d7c3", "tested 2026-12-10", "Linux x86-64"]
+---
+<section class="band paper" id="prerequisites" aria-labelledby="pre-h">
+  <div class="wrap">
+    <div class="split">
+      <div class="main">
+        <div class="intro">
+          <p class="eyebrow">Prerequisites</p>
+          <h2 id="pre-h">What the upstream repository asks for.</h2>
+        </div>
+        <dl class="rows">
+          <div><dt>Operating system<span>Linux</span></dt><dd>Upstream documents a clean Ubuntu 24.04 runner. Other platforms are not covered by its guide.</dd></div>
+          <div><dt>Git<span>any recent version</span></dt><dd>To fetch the source at a fixed commit.</dd></div>
+          <div><dt>Rust<span>1.85.1 via rustup</span></dt><dd>Pinned in <code>rust-toolchain.toml</code>; rustup installs it on first use. Dependencies are locked by <code>Cargo.lock</code>.</dd></div>
+          <div><dt>Python<span>3 for step 3; 3.11.14 for validation</span></dt><dd>The receipt steps need only a Python 3 interpreter for one mutation line. The full <code>./scripts/validate</code> run pins CPython 3.11.14 and hash-locked packages.</dd></div>
+          <div><dt>Hardware<span>CPU only</span></dt><dd>No GPU, cloud credentials or paid services are required.</dd></div>
+        </dl>
+        <p class="sources">{% include src.html repo="fzkml" path="README.md" %}{% include src.html repo="fzkml" path="docs/REPRODUCE.md" %}{% include src.html repo="fzkml" path="rust-toolchain.toml" %}</p>
+      </div>
+      <aside class="margin-note side" aria-label="Tested for this page">
+        <p class="eyebrow eyebrow--quiet">Tested for this page</p>
+        <p>The Rust-only path (auditor guide, steps 1 to 3) was built and run once at b61d7c3 with Rust 1.85.1 on Linux x86-64. The full validation suite and the export bundle (step 4) were not run for this page.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band paper-2" id="first-hour" aria-labelledby="hour-h">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">First hour</p>
+      <h2 id="hour-h">A measured path through the material.</h2>
+    </div>
+<pre><code>git clone https://github.com/FZKML/fzkml
+cd fzkml
+git checkout {{ site.data.revisions.fzkml.sha }}
+cargo build --release --locked -p fzkml-core --bin fzkml-verify</code></pre>
+    {% include evidence.html group="first_hour" %}
+  </div>
+</section>
+
+<section class="band ink" id="support" aria-labelledby="support-h">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Support</p>
+      <h2 id="support-h">Where to ask, and where to report.</h2>
+    </div>
+    <div class="cols-3">
+      <div><h3>Questions and discussion</h3><p class="quiet">Public discussion happens in the repository.</p><p><a href="https://github.com/FZKML/fzkml/discussions">FZKML/fzkml discussions</a></p></div>
+      <div><h3>Security reports</h3><p class="quiet">Follow the security policy; please do not open a public issue for a vulnerability.</p><p>{% include src.html repo="fzkml" path="SECURITY.md" %}</p></div>
+      <div><h3>Contributing and governance</h3><p class="quiet">Contribution rules are in the repository; organizational background is at FZKML.org.</p><p>{% include src.html repo="fzkml" path="CONTRIBUTING.md" %} &middot; <a href="{{ site.org_url }}/">FZKML.org</a></p></div>
+    </div>
+    <p class="small quiet">There is no service level, no hosted verifier and no commercial offering. Please do not send datasets.</p>
+  </div>
+</section>

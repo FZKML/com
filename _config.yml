@@ -1,0 +1,40 @@
+title: FZKML
+tagline: A Collaborative Privacy OS for the age of AI
+description: >-
+  FZKML is a research prototype exploring how independent teams can check the
+  result of a shared computation. Synthetic inputs, public source, stated limits.
+url: https://fzkml.com
+baseurl: ""
+lang: en
+org_url: https://fzkml.org
+
+permalink: pretty
+theme: null
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    disable: true
+
+plugins:
+  - jekyll-sitemap
+
+collections:
+  steps:
+    output: false
+    sort_by: order
+  scenarios:
+    output: false
+    sort_by: order
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - node_modules
+  - assets/fonts/README.md

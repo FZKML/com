@@ -1,0 +1,35 @@
+labels:
+  available: Available
+  experimental: Experimental
+  planned: Planned
+  guide: Guide
+legend:
+  - { status: available, text: "On the cited revision; runs on a hosted Linux machine with synthetic inputs." }
+  - { status: experimental, text: "Present and exercised, with stated limits, a pending review, or emulator-only scope." }
+  - { status: planned, text: "Described in the roadmap. No retained evidence yet." }
+groups:
+  - id: hosted
+    repo: fzkml
+    eyebrow: "Hosted protocol · FZKML/fzkml"
+    title: Synthetic hosted research.
+    rows:
+      - { capability: Receipt verification, status: available, shows: "fzkml-verify accepts a receipt or a two-receipt chain against supplied trust anchors. Recorded locally: exit 0 on the synthetic round, exit 3 on a changed result.", path: crates/fzkml-core/src/bin/fzkml-verify.rs, label: fzkml-verify.rs }
+      - { capability: Contribution vectors, status: available, shows: "One accepted and seven rejected cases. 13 listed file hashes, all matched independently.", path: specs/vectors/pilot-a1/manifest.json, label: manifest.json }
+      - { capability: Multi-process synthetic round, status: available, shows: "Authority, coordinator, three recipients and three clients as separate processes on one host. No operator independence.", path: docs/MULTIPROCESS-DEMO.md, label: MULTIPROCESS-DEMO.md }
+      - { capability: Auditor guide, status: available, shows: "Four runnable steps and a list of what verification does not establish. One auditor is not an audit.", path: docs/AUDITOR-GUIDE-PILOT-A1.md, label: AUDITOR-GUIDE-PILOT-A1.md }
+      - { capability: Local Groth16 candidate, status: experimental, shows: "Local randomized setup with public tiny-scenario inputs. Requires independent review; no security-level claim.", path: crates/fzkml-core/src/proof.rs, label: proof.rs }
+      - { capability: Private-witness relation, status: experimental, shows: "A separate bounded candidate with SHA-256 commitments. Conformance tests, not a soundness proof.", path: docs/PRIVATE-TRANSITION.md, label: PRIVATE-TRANSITION.md }
+      - { capability: External audit, status: planned, shows: "None has taken place.", path: README.md, label: README.md }
+      - { capability: Multi-institution round, status: planned, shows: "An operator rule is written down. No such round is recorded.", path: docs/AUDITOR-GUIDE-PILOT-A1.md, label: AUDITOR-GUIDE-PILOT-A1.md }
+  - id: os
+    repo: os
+    eyebrow: "Standalone OS · FZKML/fzkml-os"
+    title: Emulator work and roadmap.
+    rows:
+      - { capability: QEMU harness for test stubs, status: experimental, shows: "EFI and BIOS stubs under pinned QEMU and firmware: pass, failure and timeout cases. Stub results only.", path: tools/ci/os-qemu.sh, label: os-qemu.sh }
+      - { capability: Host-side verifier probe, status: experimental, shows: "Shared pilot-a1 fixtures checked on a host, including wrong-parent and wrong-key cases. Upstream review pending.", path: tools/porting/verifier-probe/tests/pilot_a1.rs, label: pilot_a1.rs }
+      - { capability: Pinned upstream fixtures, status: available, shows: "Fixtures imported byte for byte from fzkml@780e723, with digests checked in CI.", path: fixtures/pilot-a1/PIN, label: fixtures/pilot-a1/PIN }
+      - { capability: Kernel, status: planned, shows: "A freestanding entry that links and spins. No boot contract, console or scheduler yet.", path: kernel/src/main.rs, label: kernel/src/main.rs }
+      - { capability: Kernel boot under emulation, status: planned, shows: "Every T0 cell in the matrix reads pending.", path: docs/hardware/test-matrix.md, label: test-matrix.md }
+      - { capability: Bare-metal hardware, status: planned, shows: "Every T1 and T2 cell reads pending. No hardware compatibility is claimed.", path: docs/hardware/test-matrix.md, label: test-matrix.md }
+      - { capability: Verifier running inside the OS, status: planned, shows: "Not present. The probe runs on a host.", path: docs/porting/verifier-matrix.md, label: verifier-matrix.md }

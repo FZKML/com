@@ -1,0 +1,32 @@
+# Static sample. Recorded once from a local run of the upstream auditor guide
+# (docs/AUDITOR-GUIDE-PILOT-A1.md, steps 2 and 3) on synthetic fixture inputs.
+# The identifiers differ on every run; nothing here derives from real data.
+recorded: 2026-12-10
+platform: "Linux x86-64, Rust 1.85.1"
+provenance: "Recorded from a local run of the auditor guide, step 2, at fzkml@b61d7c3 on 2026-12-10. Synthetic fixture inputs."
+command_short: "fzkml-verify receipt receipt.json --trust anchors.json"
+command: 'target/release/fzkml-verify receipt "$AUDIT_DIR/receipt.json" --trust "$AUDIT_DIR/anchors.json"'
+stdout: '{"accepted":true,"denominator":4,"model":9,"profile":"pilot-a1","release_id":"652516bab4f2eb15ce66698f3321813ad23ca7e38ea9d70932c9d64151791c9e","run_id":"c45443eb8ce6c29edf3c00568d6bc251cbae5f0de5a7245383147195456984ac","weighted_sum":36}'
+output:
+  accepted: true
+  model: 9
+  weighted_sum: 36
+  denominator: 4
+  profile: pilot-a1
+  release_id: 652516bab4f2eb15ce66698f3321813ad23ca7e38ea9d70932c9d64151791c9e
+  run_id: c45443eb8ce6c29edf3c00568d6bc251cbae5f0de5a7245383147195456984ac
+exit: 0
+notes:
+  - "Accepted means: consistent with the supplied anchors. Nothing more."
+  - "Whether those anchors carry authority is established separately."
+  - "Outside the proof: input truthfulness, setup, a single authority's history."
+mutated:
+  stdout: '{"accepted":false,"code":"release-certificate-mismatch"}'
+  exit: 3
+missing_anchor:
+  stderr_first_line: input-io
+  exit: 2
+exit_codes:
+  - { code: 0, meaning: "accepted, one JSON line on stdout" }
+  - { code: 3, meaning: "rejected, with a code from specs/rejection-codes-v1.json" }
+  - { code: 2, meaning: "usage or input/output error, no verdict" }

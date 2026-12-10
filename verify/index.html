@@ -1,0 +1,126 @@
+---
+title: Verify
+headline: A guided reading of one receipt, and the commands to reproduce it.
+lead: "This page is static. It shows recorded output from a local run on synthetic fixtures and the upstream commands that produced it. It does not verify anything for you and does not accept files."
+description: "A guided walk-through of one synthetic FZKML round receipt: the verifier syntax, each filename, each output line, what stays outside the proof, and how to reproduce it locally."
+revision_note: ["fzkml@b61d7c3", "recorded 2026-12-10", "Linux x86-64, Rust 1.85.1"]
+---
+{%- assign r = site.data.receipt -%}
+<section class="band paper" id="command" aria-labelledby="command-h">
+  <div class="wrap">
+    <div class="split">
+      <div class="main">
+        <div class="intro">
+          <p class="eyebrow">Part one &middot; the command</p>
+          <h2 id="command-h">The verifier syntax, as the source states it.</h2>
+        </div>
+<pre><code>fzkml-verify receipt &lt;receipt.json&gt; --trust &lt;anchors.json&gt;
+fzkml-verify receipt --chain &lt;receipt-1.json&gt; &lt;receipt-2.json&gt; --trust &lt;anchors.json&gt;
+fzkml-verify contribution --profile &lt;file&gt; --keys &lt;dir&gt; --round &lt;file&gt; --envelope &lt;file&gt;</code></pre>
+        <dl class="rows">
+          <div><dt>receipt.json<span>the round receipt</span></dt><dd>Exported by the operator's run. Holds the context, the accepted contributions with their proofs, the permit, the aggregate shares used and the release certificate. Never a private packet, witness or per-client share.</dd></div>
+          <div id="trust-anchors"><dt>anchors.json<span>the trust anchors</span></dt><dd>Authority, issuer and recipient verifying keys of the run, with the proof key, relation and key epoch. <strong>Supplied by the operator.</strong> The verifier does not establish that they are the right anchors.</dd></div>
+          <div><dt>--chain<span>two consecutive receipts</span></dt><dd>Checks that the second round follows the first: its parent is the first receipt's released child, and its certificate names the first as predecessor.</dd></div>
+          <div><dt>--profile, --keys, --round, --envelope<span>one contribution</span></dt><dd>The pinned profile file, a directory holding <code>registry.json</code> and verifying keys, the trusted round file and one contribution envelope.</dd></div>
+        </dl>
+        <p class="sources">{% include src.html repo="fzkml" path="crates/fzkml-core/src/bin/fzkml-verify.rs" %}</p>
+      </div>
+      <aside class="margin-note side" aria-label="Exit convention">
+        <p class="eyebrow eyebrow--quiet">Exit convention</p>
+        {%- for e in r.exit_codes %}
+        <p><b>{{ e.code }}</b> &nbsp;{{ e.meaning }}</p>
+        {%- endfor %}
+        <p>any other status is a defect</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band paper-2" id="output" aria-labelledby="output-h">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Part two &middot; the answer</p>
+      <h2 id="output-h">Recorded output, line by line.</h2>
+      <p>From one local run of the auditor guide, step 2. Inputs are synthetic fixtures. The two identifiers differ on every run because proofs and keys are randomized.</p>
+    </div>
+<pre><code>$ {{ r.command }}
+{{ r.stdout }}
+exit {{ r.exit }}</code></pre>
+    <dl class="rows">
+      <div><dt>accepted<span>true</span></dt><dd>Every check in the receipt specification passed against the supplied anchors: key identity and epoch, issuer and authority, certificate binding, each contribution's credential, signature and proof, the permit, the shares and the released result.</dd></div>
+      <div><dt>weighted_sum / denominator<span>36 / 4</span></dt><dd>The signed threshold shares reconstruct a weighted sum of 36 over the public weights 1 + 2 + 1.</dd></div>
+      <div><dt>model<span>9</span></dt><dd>The released result equals the release certificate. The fixture's parent model is 8.</dd></div>
+      <div><dt>profile<span>pilot-a1</span></dt><dd>The research configuration the certificate is bound to. Its status line reads: no production security, DP, robustness or role-independence claim.</dd></div>
+      <div><dt>release_id, run_id<span>64 hex characters each</span></dt><dd>Identify this release and this run. They let two reviewers confirm they hold the same receipt.</dd></div>
+    </dl>
+    <div class="split">
+      <div class="main" style="flex: 1 1 380px; gap: 10px">
+        <p class="eyebrow eyebrow--quiet">A changed result is rejected</p>
+<pre><code>{{ r.mutated.stdout }}
+exit {{ r.mutated.exit }}</code></pre>
+        <p>Recorded after changing the released model from 9 to 10 (guide, step 3).</p>
+      </div>
+      <div class="main" style="flex: 1 1 380px; gap: 10px">
+        <p class="eyebrow eyebrow--quiet">A missing anchor file is not a verdict</p>
+<pre><code>{{ r.missing_anchor.stderr_first_line }}
+usage: fzkml-verify contribution --profile &lt;file&gt; ...
+exit {{ r.missing_anchor.exit }}</code></pre>
+        <p>Recorded with a path to an anchors file that does not exist.</p>
+      </div>
+    </div>
+    <p class="sources">{% include src.html repo="fzkml" path="specs/run/receipt-v1.json" %}{% include src.html repo="fzkml" path="specs/rejection-codes-v1.json" %}</p>
+  </div>
+</section>
+
+<section class="band ink" id="outside-the-proof" aria-labelledby="outside-h">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Part three &middot; the boundary</p>
+      <h2 id="outside-h">What a passing check leaves open.</h2>
+      <p class="quiet">The auditor guide lists these as properties verification does not establish.</p>
+    </div>
+    <div class="cols-3">
+      <div><h3>History from one authority</h3><p class="quiet">The released history comes from a single trusted, non-rollbackable authority. A verifier cannot detect an authority that forks or rolls back its own history.</p></div>
+      <div><h3>Operator-run setup</h3><p class="quiet">The Groth16 setup is run locally by the operator. It is not a multiparty ceremony; whoever ran it could forge proofs.</p></div>
+    </div>
+    <div class="cols-3">
+      <div><h3>Input truthfulness</h3><p class="quiet">Data provenance, feature extraction and truthfulness are not proved. A client can prove an allowed transition on adversarial but in-range inputs.</p></div>
+      <div><h3>One shared Rust core</h3><p class="quiet">Prover and verifier share one implementation. A bug common to both is not detected by verification.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="reproduce" aria-labelledby="reproduce-h">
+  <div class="wrap">
+    <div class="split">
+      <div class="main">
+        <div class="intro">
+          <p class="eyebrow">Part four &middot; local reproduction</p>
+          <h2 id="reproduce-h">Run the same steps on your own machine.</h2>
+          <p>From a clean checkout of FZKML/fzkml at the revision above, with the pinned Rust toolchain. The commands are quoted from the auditor guide; <code>AUDIT_DIR</code> is an empty directory of your choosing.</p>
+        </div>
+<pre><code>export AUDIT_DIR="$(mktemp -d)"
+
+# 1. Reference round, all roles in one process
+cargo build --release --locked -p fzkml-core --bin fzkml-aggregate-demo
+target/release/fzkml-aggregate-demo "$AUDIT_DIR/reference-ledger.db" &gt; "$AUDIT_DIR/reference.json"
+
+# 2. One synthetic multi-process round, then verify its receipt
+./scripts/demo-multiprocess "$AUDIT_DIR/demo" &gt; "$AUDIT_DIR/demo.log"
+cp "$AUDIT_DIR/demo/receipt.json" "$AUDIT_DIR/demo/anchors.json" "$AUDIT_DIR/"
+cargo build --release --locked -p fzkml-core --bin fzkml-verify
+target/release/fzkml-verify receipt "$AUDIT_DIR/receipt.json" --trust "$AUDIT_DIR/anchors.json"</code></pre>
+        <p>Expected: exit 0 and one JSON line with <code>accepted</code> true, <code>weighted_sum</code> 36, <code>denominator</code> 4 and <code>model</code> 9. Your release and run identifiers will differ from the ones above. Steps 3 and 4 of the guide add the mutation and export-bundle checks.</p>
+        <p class="sources">{% include src.html repo="fzkml" path="docs/AUDITOR-GUIDE-PILOT-A1.md" %}{% include src.html repo="fzkml" path="docs/MULTIPROCESS-DEMO.md" %}</p>
+        <div class="actions">
+          <a class="btn btn--ink" href="{{ '/get-started/' | relative_url }}">Check the prerequisites</a>
+          <a class="btn btn--ink" href="{{ '/status/' | relative_url }}">See what is available</a>
+        </div>
+      </div>
+      <aside class="margin-note side" aria-label="What this site recorded">
+        <p class="eyebrow eyebrow--quiet">What this site recorded</p>
+        <p>On {{ r.recorded }}, steps 1 to 3 were run once at b61d7c3 on {{ r.platform }}. Exit codes 0, 0, 3 and 2 matched the guide. One run on one machine; not a performance or portability result.</p>
+      </aside>
+    </div>
+  </div>
+</section>
