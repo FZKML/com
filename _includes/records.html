@@ -1,0 +1,27 @@
+{%- comment -%}
+  Evidence entries, in the record layout shared with fzkml.org: meta row
+  (status, synthetic, organization record), title, then Claim / What was
+  checked / Assumptions / Checked at revision.
+  Param: group = key in _data/evidence.yml
+{%- endcomment -%}
+<div class="records">
+{%- for e in site.data.evidence[include.group] %}
+  {%- assign e_rev = site.data.revisions[e.repo] %}
+  <article class="record" id="{{ e.id }}" aria-labelledby="{{ e.id }}-t">
+    <div class="record__text">
+      <div class="record__meta">
+        {% include status.html status=e.status %}
+        {%- if e.synthetic %} {% include status.html status="synthetic" %}{% endif %}
+        {%- if e.org_record %} <a class="record__id" href="{{ site.org_url }}/evidence/{{ e.org_record | downcase }}/">Record {{ e.org_record }} on FZKML.org</a>{% endif %}
+      </div>
+      <h3 id="{{ e.id }}-t">{{ e.title }}</h3>
+      <dl class="record__fields">
+        <div><dt>Claim</dt><dd>{{ e.claim }}</dd></div>
+        <div><dt>What was checked</dt><dd>{{ e.checked }}</dd></div>
+        <div><dt>Assumptions</dt><dd>{{ e.assumptions }}</dd></div>
+        <div><dt>Checked at revision</dt><dd><span class="mono">{{ e_rev.short }}@{{ e_rev.sha | slice: 0, 7 }}</span><p class="sources">{% for s in e.sources %}{% include src.html repo=s.repo path=s.path %}{% endfor %}</p></dd></div>
+      </dl>
+    </div>
+  </article>
+{%- endfor %}
+</div>

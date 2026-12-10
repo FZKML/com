@@ -5,12 +5,23 @@ primary:
   - { title: Use cases, url: /use-cases/, summary: "Two illustrative collaboration scenarios, with assumptions and acceptance questions." }
   - { title: Status, url: /status/, summary: "Available, experimental and planned capabilities, by revision." }
   - { title: Get started, url: /get-started/, summary: "Upstream prerequisites, the guide to follow and where to ask." }
-source:
-  - { title: FZKML/fzkml, url: "https://github.com/FZKML/fzkml" }
-  - { title: FZKML/fzkml-os, url: "https://github.com/FZKML/fzkml-os" }
-  - { title: Security reporting, repo: fzkml, path: SECURITY.md }
-  - { title: Discussions, url: "https://github.com/FZKML/fzkml/discussions" }
-organization:
-  - { title: FZKML.org, url: "https://fzkml.org/" }
-  - { title: Governance, repo: fzkml, path: GOVERNANCE.md }
-  - { title: Charter, repo: fzkml, path: docs/CHARTER.md }
+footer:
+  - title: Site
+    links:
+      - { title: How it works, url: /how-it-works/ }
+      - { title: Architecture, url: /architecture/ }
+      - { title: Verify, url: /verify/ }
+      - { title: Use cases, url: /use-cases/ }
+      - { title: Status, url: /status/ }
+      - { title: Get started, url: /get-started/ }
+  - title: Source
+    links:
+      - { title: FZKML/fzkml, url: "https://github.com/FZKML/fzkml", external: true }
+      - { title: FZKML/fzkml-os, url: "https://github.com/FZKML/fzkml-os", external: true }
+      - { title: Security policy, repo: fzkml, path: SECURITY.md }
+  - title: Organization
+    links:
+      - { title: FZKML.org, url: "https://fzkml.org/", external: true }
+      - { title: Governance, url: "https://fzkml.org/governance/", external: true }
+      - { title: Evidence records, url: "https://fzkml.org/evidence/", external: true }
+      - { title: Participate, url: "https://fzkml.org/participate/", external: true }

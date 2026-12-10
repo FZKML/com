@@ -1,8 +1,10 @@
-labels:
-  available: Available
-  experimental: Experimental
-  planned: Planned
-  guide: Guide
+# Chip classes are shared with fzkml.org; every status is shown as a text label.
+chips:
+  available: { label: Available, class: chip--ok }
+  experimental: { label: Experimental, class: chip--pending }
+  planned: { label: Planned, class: chip--muted }
+  guide: { label: Guide, class: "" }
+  synthetic: { label: Synthetic inputs, class: "" }
 legend:
   - { status: available, text: "On the cited revision; runs on a hosted Linux machine with synthetic inputs." }
   - { status: experimental, text: "Present and exercised, with stated limits, a pending review, or emulator-only scope." }

@@ -1,0 +1,13 @@
+{%- comment -%} Annotated reading list. Param: group = key in _data/evidence.yml {%- endcomment -%}
+<ul class="reading">
+{%- for e in site.data.evidence[include.group] %}
+  <li id="{{ e.id }}">
+    <div class="reading__status">{% include status.html status=e.status label=e.label %}</div>
+    <div class="reading__body">
+      <h3>{{ e.claim }}</h3>
+      <p>{{ e.checked }}</p>
+      {% include sources.html list=e.sources %}
+    </div>
+  </li>
+{%- endfor %}
+</ul>
