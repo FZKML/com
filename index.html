@@ -1,15 +1,125 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FZKML | Federated Zero-Knowledge Machine Learning</title>
-</head>
-<body>
-  <main>
-    <h1>Federated Zero-Knowledge Machine Learning</h1>
-    <p>FZKML is an open-source project exploring how federated learning and zero-knowledge proofs can support collaborative machine learning while keeping training data local.</p>
-    <p><a href="https://github.com/FZKML/fzkml">Explore the FZKML project on GitHub</a></p>
-  </main>
-</body>
-</html>
+---
+layout: home
+title: FZKML
+description: "A Collaborative Privacy OS for the age of AI. Built for trust: explore how independent teams can check the result of a shared computation. Research prototype on synthetic inputs."
+---
+{%- assign rev = site.data.revisions -%}
+{%- assign r = site.data.receipt -%}
+<section class="hero ink">
+  <div class="wrap">
+    <div class="hero__text">
+      <p class="eyebrow">Federated Zero-Knowledge Machine Learning</p>
+      <h1>A Collaborative Privacy OS for the age of AI.</h1>
+      <p class="lead"><strong>Built for trust.</strong> Explore how independent teams can check the result of a shared computation.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#sample-receipt">Inspect a sample receipt</a>
+        <span class="chip">Research prototype</span>
+      </div>
+      <div class="actions">
+        <a class="btn btn--line" href="{{ '/how-it-works/' | relative_url }}">See how it works</a>
+      </div>
+      <p class="margin-note">Margin note. Available today: hosted research on synthetic inputs. In progress: emulator work. On the roadmap: the standalone OS. This page keeps the three apart.</p>
+    </div>
+    <div class="hero__receipt">
+      {% include receipt.html %}
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="sample-receipt" aria-labelledby="sample-h">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Sample receipt &middot; synthetic &middot; static</p>
+      <h2 id="sample-h">Read one receipt, end to end.</h2>
+      <p>The receipt above records the verifier's answer for one synthetic round of the pilot-a1 profile: three fixture contributors with weights 1, 2 and 1, a parent model of 8 and a released model of 9. Nothing in it derives from real data, the identifiers differ on every run, and nothing on this page runs a verifier for you.</p>
+    </div>
+    <div class="split">
+      <div class="main">
+        <pre><code>{{ r.command_short }}</code></pre>
+        <p><code><b>receipt.json</b></code> &mdash; the round receipt exported from the operator's run. It carries the coordinator's view: accepted contributions, the permit, the aggregate shares used and the release certificate. It never carries a private packet, a witness or a per-client share.</p>
+        <p><code><b>anchors.json</b></code> &mdash; the trust anchors: the authority, issuer and recipient verifying keys of the run, with the proof key, relation and key epoch the verifier must match.</p>
+      </div>
+      <div class="side">
+        <p class="eyebrow eyebrow--quiet">Exit convention</p>
+        <dl class="kv small">
+          {%- for e in r.exit_codes %}
+          <div><dt><b>{{ e.code }}</b></dt><dd class="plain">{{ e.meaning }}</dd></div>
+          {%- endfor %}
+        </dl>
+        <br>
+        <p class="sources">{% include src.html repo="fzkml" path="crates/fzkml-core/src/bin/fzkml-verify.rs" %}</p>
+      </div>
+    </div>
+    <div class="cols-3">
+      <div>
+        <h3>What the reviewer learns</h3>
+        <p>Each accepted contribution carries a valid credential, signature and Groth16 proof under the anchored key. The accepted set matches the permit and the certificate. The signed threshold shares reconstruct the weighted sum, and the released result equals the certificate.</p>
+      </div>
+      <div>
+        <h3>Who supplies the trust anchors</h3>
+        <p>The operator of the run. A verifier that accepts a receipt shows that the receipt is consistent with those anchors, not that they are the right ones. Establishing their authority is a separate step, taken outside the tool.</p>
+      </div>
+      <div>
+        <h3>What remains outside the proof</h3>
+        <p>History comes from one trusted authority. The setup is run locally by the operator, not in a ceremony. Input truthfulness and provenance are not proved. Prover and verifier share one Rust core.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn btn--ink" href="{{ '/verify/' | relative_url }}">Walk through the receipt</a>
+      <a href="{{ '/verify/#reproduce' | relative_url }}">Reproduce it locally</a>
+      <span class="sources">{% include src.html repo="fzkml" path="docs/AUDITOR-GUIDE-PILOT-A1.md" %}</span>
+    </div>
+  </div>
+</section>
+
+<section class="band ink-2 ink" aria-labelledby="stands-h">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Where the work stands</p>
+      <h2 id="stands-h">Three things, kept distinct.</h2>
+      <p class="quiet">The category is an ambition. The evidence is narrower, and each part is labelled with the revision at which it was checked.</p>
+    </div>
+    <div class="cols-3">
+      <div class="is-available">
+        <p class="small" style="color: var(--teal); letter-spacing: .1em">AVAILABLE &middot; {{ rev.fzkml.short }}@{{ rev.fzkml.sha | slice: 0, 7 }}</p>
+        <h3>Synthetic hosted research</h3>
+        <p class="quiet">Protocol specifications, a local Groth16 candidate, one verifier binary and a vector set of 13 hashed files. It runs on an ordinary Linux host with public synthetic fixtures.</p>
+      </div>
+      <div>
+        <p class="small" style="letter-spacing: .1em">EXPERIMENTAL &middot; {{ rev.os.short }}@{{ rev.os.sha | slice: 0, 7 }}</p>
+        <h3>Emulator work</h3>
+        <p class="quiet">A QEMU harness boots EFI and BIOS test stubs, including a failure and a timeout case. A host-side probe checks the shared fixtures. These are not kernel results and not hardware results.</p>
+      </div>
+      <div class="is-planned">
+        <p class="small quiet" style="letter-spacing: .1em">PLANNED &middot; roadmap</p>
+        <h3>The standalone OS</h3>
+        <p class="quiet">The kernel is a freestanding entry that links and spins. Every kernel and hardware cell in the test matrix is recorded as pending. No bare-metal compatibility is claimed.</p>
+      </div>
+    </div>
+    <div class="actions"><a class="btn btn--line" href="{{ '/status/' | relative_url }}">See status by revision</a></div>
+  </div>
+</section>
+
+<section class="band paper" aria-labelledby="order-h">
+  <div class="wrap">
+    <div class="split">
+      <div class="side intro">
+        <p class="eyebrow">Reading order</p>
+        <h2 id="order-h">Follow a claim to its source.</h2>
+        <p>Each page states what was checked, under which assumptions and at what revision, then links the public source.</p>
+      </div>
+      <ol class="index main" style="gap: 0">
+        {%- for item in site.data.nav.primary %}
+        <li><a href="{{ item.url | relative_url }}"><strong>{{ item.title }}</strong><span>{{ item.summary }}</span></a></li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="org-band ink">
+  <div class="wrap">
+    <p>Organizational background, charter and governance are kept at FZKML.org.</p>
+    <a class="btn btn--line" href="{{ site.org_url }}/">Visit FZKML.org</a>
+  </div>
+</section>

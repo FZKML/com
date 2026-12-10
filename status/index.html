@@ -1,0 +1,47 @@
+---
+title: Status
+headline: Available, experimental and planned, by revision.
+lead: "Each row names the revision at which it was checked. If you read a newer commit, treat every row as unverified until it is checked again."
+description: "FZKML capability status by revision: what is available on synthetic inputs today, what is experimental emulator work, and what is planned for the standalone OS."
+revision_note: ["fzkml@b61d7c3", "fzkml-os@de44e1d", "page reviewed 2026-12-10"]
+---
+{%- assign st = site.data.status -%}
+{%- for g in st.groups %}
+{%- assign rev = site.data.revisions[g.repo] %}
+<section class="band {% cycle 'paper', 'paper-2' %}" id="{{ g.id }}" aria-labelledby="{{ g.id }}-h">
+  <div class="wrap">
+    {%- if forloop.first %}
+    <div class="legend" role="group" aria-label="Status legend">
+      {%- for l in st.legend %}
+      <div>{% include status.html status=l.status %}<span>{{ l.text }}</span></div>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    <div class="intro">
+      <p class="eyebrow">{{ g.eyebrow }}</p>
+      <h2 id="{{ g.id }}-h">{{ g.title }}</h2>
+    </div>
+    <div class="table-scroll" tabindex="0" role="region" aria-labelledby="{{ g.id }}-h">
+      <table>
+        <thead><tr><th scope="col" style="width: 24%">Capability</th><th scope="col" style="width: 15%">Status</th><th scope="col" style="width: 36%">What the evidence shows</th><th scope="col" style="width: 25%">Revision and source</th></tr></thead>
+        <tbody>
+          {%- for row in g.rows %}
+          <tr>
+            <th scope="row">{{ row.capability }}</th>
+            <td>{% include status.html status=row.status %}</td>
+            <td>{{ row.shows }}</td>
+            <td class="rev">{{ rev.short }}@{{ rev.sha | slice: 0, 7 }}<br>{% include src.html repo=g.repo path=row.path label=row.label %}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    {%- if forloop.last %}
+    <div class="actions">
+      <a class="btn btn--ink" href="{{ '/architecture/' | relative_url }}">Read the architecture</a>
+      <a class="btn btn--ink" href="{{ '/get-started/' | relative_url }}">Get started</a>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+{%- endfor %}

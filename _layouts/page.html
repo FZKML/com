@@ -1,0 +1,21 @@
+---
+layout: default
+---
+<section class="page-head ink">
+  <div class="wrap">
+    <div class="page-head__text">
+      <p class="eyebrow">{{ page.eyebrow | default: page.title }}</p>
+      <h1>{{ page.headline | default: page.title }}</h1>
+      {%- if page.lead %}
+      <p class="lead">{{ page.lead }}</p>
+      {%- endif %}
+    </div>
+    {%- if page.revision_note %}
+    <aside aria-label="Revision checked">
+      <p class="eyebrow eyebrow--brass">{{ page.revision_label | default: "Checked at revision" }}</p>
+      <p class="small">{{ page.revision_note | join: "<br>" }}</p>
+    </aside>
+    {%- endif %}
+  </div>
+</section>
+{{ content }}

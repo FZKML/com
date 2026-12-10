@@ -1,0 +1,24 @@
+---
+title: Page not found
+permalink: /404.html
+eyebrow: "404"
+headline: This page is not part of the record.
+lead: "The address may have changed, or it may never have existed. Nothing was logged about your visit."
+noindex: true
+sitemap: false
+---
+<section class="band paper" aria-labelledby="nf-h">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Reading order</p>
+      <h2 id="nf-h">Pages that do exist.</h2>
+    </div>
+    <ol class="index">
+      <li><a href="{{ '/' | relative_url }}"><strong>Home</strong><span>The sample receipt and where the work stands.</span></a></li>
+      {%- for item in site.data.nav.primary %}
+      <li><a href="{{ item.url | relative_url }}"><strong>{{ item.title }}</strong><span>{{ item.summary }}</span></a></li>
+      {%- endfor %}
+    </ol>
+    <p>Looking for organizational background or governance? That is kept at <a href="{{ site.org_url }}/">FZKML.org</a>.</p>
+  </div>
+</section>

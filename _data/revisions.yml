@@ -1,0 +1,17 @@
+# Every source link on the site is a permalink built from these revisions.
+# When a revision changes, re-check each claim in _data/evidence.yml and
+# _data/status.yml before updating `reviewed`.
+reviewed: 2026-12-10
+fzkml:
+  name: FZKML/fzkml
+  short: fzkml
+  sha: b61d7c34571c4ecd7cd6971026c462001f6f684b
+  blob: https://github.com/FZKML/fzkml/blob/b61d7c34571c4ecd7cd6971026c462001f6f684b/
+os:
+  name: FZKML/fzkml-os
+  short: fzkml-os
+  sha: de44e1d98a37eb71629df074492273cc420f1327
+  blob: https://github.com/FZKML/fzkml-os/blob/de44e1d98a37eb71629df074492273cc420f1327/
+os_fixture_pin:
+  name: FZKML/fzkml
+  sha: 780e723eda17f0198998748f124d0825c4a1d0cd

@@ -1,0 +1,16 @@
+primary:
+  - { title: How it works, url: /how-it-works/, summary: "Three synthetic contributors, a bounded update, a contribution proof, a round receipt and an independent check." }
+  - { title: Architecture, url: /architecture/, summary: "The hosted protocol that exists, and the standalone OS that is proposed." }
+  - { title: Verify, url: /verify/, summary: "A guided receipt walk-through and the commands to reproduce it locally." }
+  - { title: Use cases, url: /use-cases/, summary: "Two illustrative collaboration scenarios, with assumptions and acceptance questions." }
+  - { title: Status, url: /status/, summary: "Available, experimental and planned capabilities, by revision." }
+  - { title: Get started, url: /get-started/, summary: "Upstream prerequisites, the guide to follow and where to ask." }
+source:
+  - { title: FZKML/fzkml, url: "https://github.com/FZKML/fzkml" }
+  - { title: FZKML/fzkml-os, url: "https://github.com/FZKML/fzkml-os" }
+  - { title: Security reporting, repo: fzkml, path: SECURITY.md }
+  - { title: Discussions, url: "https://github.com/FZKML/fzkml/discussions" }
+organization:
+  - { title: FZKML.org, url: "https://fzkml.org/" }
+  - { title: Governance, repo: fzkml, path: GOVERNANCE.md }
+  - { title: Charter, repo: fzkml, path: docs/CHARTER.md }

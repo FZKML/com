@@ -1,0 +1,13 @@
+{%- comment -%} Evidence-entry list (layout shared with fzkml.org). Param: group = key in _data/evidence.yml {%- endcomment -%}
+<ul class="evidence">
+{%- for e in site.data.evidence[include.group] %}
+  <li id="{{ e.id }}">
+    <div class="evidence__status">{% include status.html status=e.status label=e.label %}</div>
+    <div class="evidence__body">
+      <h3>{{ e.claim }}</h3>
+      <p>{{ e.checked }}</p>
+      {% include sources.html list=e.sources %}
+    </div>
+  </li>
+{%- endfor %}
+</ul>

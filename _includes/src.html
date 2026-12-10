@@ -1,0 +1,3 @@
+{%- comment -%} Source permalink at the audited revision. Params: repo (fzkml|os), path, label (optional). {%- endcomment -%}
+{%- assign src_rev = site.data.revisions[include.repo] -%}
+<a href="{{ src_rev.blob }}{{ include.path }}">{{ include.label | default: include.path }}</a>

@@ -1,0 +1,14 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="FZKML home">{% include mark.svg %}FZKML</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        {%- for item in site.data.nav.primary %}
+        <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <a class="org-link" href="{{ site.org_url }}/">FZKML.org &middot; organization &#8599;</a>
+  </div>
+</header>
