@@ -1,2 +1,4 @@
-{%- assign key = include.status | default: "available" -%}
-<span class="status status--{{ key }}">{{ include.label | default: site.data.status.labels[key] }}</span>
+{%- comment -%} Status chip (classes shared with fzkml.org): always a text label. {%- endcomment -%}
+{%- assign chip_key = include.status | default: "available" -%}
+{%- assign chip = site.data.status.chips[chip_key] -%}
+<span class="chip {{ chip.class }}">{{ include.label | default: chip.label }}</span>
